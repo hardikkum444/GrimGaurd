@@ -1,2 +1,0 @@
-# TunGo
-Go SSH tunnel
