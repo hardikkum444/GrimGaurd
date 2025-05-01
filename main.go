@@ -6,6 +6,8 @@ import (
 	"log"
 	"math"
 	"math/rand"
+	"net/http"
+	"strconv"
 
 	"github.com/gliderlabs/ssh"
 )
@@ -18,6 +20,13 @@ type Tunnel struct {
 var tunnels = map[int]chan Tunnel{}
 
 func main() {
+	go func() {
+		http.HandleFunc("/", handleReq)
+		if err := http.ListenAndServe(":3000", nil); err != nil {
+			log.Fatal(err)
+		}
+	}()
+
 	ssh.Handle(func(s ssh.Session) {
 		id := rand.Intn(math.MaxInt)
 		tunnels[id] = make(chan Tunnel)
@@ -36,4 +45,22 @@ func main() {
 	})
 
 	log.Fatal(ssh.ListenAndServe(":2222", nil))
+}
+
+func handleReq(w http.ResponseWriter, r *http.Request) {
+	idstr := r.URL.Query().Get("id")
+	id, _ := strconv.Atoi(idstr)
+
+	tunnel, ok := tunnels[id]
+	if !ok {
+		w.Write([]byte("tunnel not found"))
+		return
+	}
+
+	donech := make(chan struct{})
+	tunnel <- Tunnel{
+		w:      w,
+		donech: donech,
+	}
+	<-donech
 }
