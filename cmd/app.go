@@ -4,7 +4,7 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/gorilla/mux"
+	"github.com/hardikkum444/GrimGaurd/routes"
 )
 
 type App struct {
@@ -18,7 +18,7 @@ func NewApp(Port string) *App {
 }
 
 func (a App) Start() {
-	r := mux.NewRouter()
+	r := routes.SetupRoutes()
 
 	s := &http.Server{
 		Addr:    "localhost:" + a.Port,
