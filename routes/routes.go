@@ -13,15 +13,18 @@ var middlewares = []func(http.HandlerFunc) http.HandlerFunc{
 	middleware.LogRequests,
 }
 
-func SetupRoutes() *mux.Router {
-	r := mux.NewRouter()
-
-	c := controllers.CheckHealth
-
+func wrapHandler(c http.HandlerFunc) http.HandlerFunc {
 	for _, m := range middlewares {
 		c = m(c)
 	}
+	return c
+}
 
-	r.HandleFunc("/health", c)
+func SetupRoutes() *mux.Router {
+	r := mux.NewRouter()
+
+	healthController := wrapHandler(controllers.CheckHealth)
+
+	r.HandleFunc("/health", healthController).Methods("GET")
 	return r
 }
