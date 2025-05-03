@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"os"
 
+	"github.com/hardikkum444/GrimGaurd/config"
 	"github.com/hardikkum444/GrimGaurd/routes"
 )
 
@@ -25,12 +26,17 @@ func NewApp(Port string) *App {
 func (a App) Start() {
 	r := routes.SetupRoutes()
 
+	sc := config.NewConfig()
+
 	s := &http.Server{
-		Addr:    "localhost:" + a.Port,
+		Addr:    sc.PublicHost + ":" + sc.Port,
 		Handler: r,
 	}
 
-	a.Logger.Info("starting GrimGaurd on 8081")
+	a.Logger.Info("starting GrimGaurd on",
+		"Host", sc.PublicHost,
+		"Port", sc.Port,
+	)
 	if err := s.ListenAndServe(); err != nil {
 		log.Fatal(err)
 	}
