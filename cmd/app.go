@@ -11,14 +11,12 @@ import (
 )
 
 type App struct {
-	Port   string
 	Logger *slog.Logger
 }
 
-func NewApp(Port string) *App {
+func NewApp() *App {
 	l := slog.New(slog.NewTextHandler(os.Stdout, nil))
 	return &App{
-		Port:   Port,
 		Logger: l,
 	}
 }
