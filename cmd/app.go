@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"os"
 
+	"github.com/gorilla/handlers"
 	"github.com/hardikkum444/GrimGaurd/config"
 	"github.com/hardikkum444/GrimGaurd/routes"
 )
@@ -27,8 +28,11 @@ func (a App) Start() {
 	sc := config.NewConfig()
 
 	s := &http.Server{
-		Addr:    sc.PublicHost + ":" + sc.Port,
-		Handler: r,
+		Addr: sc.PublicHost + ":" + sc.Port,
+		Handler: handlers.CORS(
+			handlers.AllowedOrigins([]string{"*"}),
+			handlers.AllowedMethods([]string{"GET", "POST", "PUT", "DELETE", "OPTIONS"}),
+		)(r),
 	}
 
 	a.Logger.Info("starting GrimGaurd on",
