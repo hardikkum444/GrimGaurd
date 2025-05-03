@@ -15,11 +15,11 @@ func Recovery(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		defer func() {
 			if err := recover(); err != nil {
-				msg := "caught panic: %v, stack trace: %s"
+				msg := "Caught panic: %v, stack trace: %s"
 				log.Printf(msg, err, string(debug.Stack()))
 
 				er := http.StatusInternalServerError
-				http.Error(w, "internal server error", er)
+				http.Error(w, "Internal Server Error", er)
 			}
 		}()
 
