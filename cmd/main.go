@@ -1,9 +1,13 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+
+	"github.com/hardikkum444/GrimGaurd/utils"
+)
 
 func main() {
-	fmt.Println("\033[32m" + "Welcome to GrimGaurd, the only gaurd your service needs!" + "\033[0m")
+	fmt.Println(utils.Green + "Welcome to GrimGaurd, the only gaurd your service needs!" + utils.Reset)
 
 	GrimGaurd := NewApp()
 	GrimGaurd.Start()
