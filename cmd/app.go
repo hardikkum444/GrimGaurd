@@ -37,27 +37,23 @@ func NewApp() *App {
 func (a App) Start() {
 	db, err := db.ConnectDb()
 	if err != nil {
-		a.TermLogger.Error("Error connecting to DB", "error", err)
-		a.FileLogger.Error("Error connecting to DB", "error", err)
+		utils.Log_error(a.TermLogger, a.FileLogger, "Error connecting to DB", err)
 		os.Exit(1)
 	}
 
 	sqlDB, err := db.DB()
 	if err != nil {
-		a.TermLogger.Error("Error accessing the database object", "error", err)
-		a.FileLogger.Error("Error accessing the database object", "error", err)
+		utils.Log_error(a.TermLogger, a.FileLogger, "Error accessing the database object", err)
 		os.Exit(1)
 	}
 
 	if err := sqlDB.Ping(); err != nil {
-		a.TermLogger.Error("Error pinging the database", "error", err)
-		a.FileLogger.Error("Error pinging the database", "error", err)
+		utils.Log_error(a.TermLogger, a.FileLogger, "Error pinging the database", err)
 		os.Exit(1)
 	}
 
 	fmt.Println(utils.Green + "Successfully connected to DB!" + utils.Reset)
-	a.TermLogger.Info("Successfully connected to DB!")
-	a.FileLogger.Info("Successfully connected to DB!")
+	utils.Log_info(a.TermLogger, a.FileLogger, "Successfully connected to DB!")
 
 	r := routes.SetupRoutes()
 
@@ -71,15 +67,10 @@ func (a App) Start() {
 		)(r),
 	}
 
-	a.TermLogger.Info("Starting GrimGaurd on",
+	utils.Log_info_with_context(a.TermLogger, a.FileLogger, "Starting GrimGaurd on",
 		"Host", sc.PublicHost,
-		"Port", sc.Port,
-	)
+		"Port", sc.Port)
 
-	a.FileLogger.Info("Starting GrimGaurd on",
-		"Host", sc.PublicHost,
-		"Port", sc.Port,
-	)
 	if err := s.ListenAndServe(); err != nil {
 		log.Fatal(err)
 	}
