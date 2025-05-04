@@ -37,23 +37,23 @@ func NewApp() *App {
 func (a App) Start() {
 	db, err := db.ConnectDb()
 	if err != nil {
-		utils.Log_error(a.TermLogger, a.FileLogger, "Error connecting to DB", err)
+		utils.LogError(a.TermLogger, a.FileLogger, "Error connecting to DB", err)
 		os.Exit(1)
 	}
 
 	sqlDB, err := db.DB()
 	if err != nil {
-		utils.Log_error(a.TermLogger, a.FileLogger, "Error accessing the database object", err)
+		utils.LogError(a.TermLogger, a.FileLogger, "Error accessing the database object", err)
 		os.Exit(1)
 	}
 
 	if err := sqlDB.Ping(); err != nil {
-		utils.Log_error(a.TermLogger, a.FileLogger, "Error pinging the database", err)
+		utils.LogError(a.TermLogger, a.FileLogger, "Error pinging the database", err)
 		os.Exit(1)
 	}
 
 	fmt.Println(utils.Green + "Successfully connected to DB!" + utils.Reset)
-	utils.Log_info(a.TermLogger, a.FileLogger, "Successfully connected to DB!")
+	utils.LogInfo(a.TermLogger, a.FileLogger, "Successfully connected to DB!")
 
 	r := routes.SetupRoutes()
 
@@ -67,7 +67,7 @@ func (a App) Start() {
 		)(r),
 	}
 
-	utils.Log_info_with_context(a.TermLogger, a.FileLogger, "Starting GrimGaurd on",
+	utils.LogInfoWithContext(a.TermLogger, a.FileLogger, "Starting GrimGaurd on",
 		"Host", sc.PublicHost,
 		"Port", sc.Port)
 

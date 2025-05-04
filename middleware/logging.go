@@ -8,6 +8,11 @@ import (
 	"time"
 )
 
+var (
+	l1 *slog.Logger
+	l2 *slog.Logger
+)
+
 /*
  The LogRequests middleware logs the request information to
  std output as well as the logging file
@@ -25,8 +30,8 @@ func LogRequests(next http.HandlerFunc) http.HandlerFunc {
 		}
 		defer file.Close()
 
-		l1 := slog.New(slog.NewTextHandler(os.Stdout, nil))
-		l2 := slog.New(slog.NewJSONHandler(file, nil))
+		l1 = slog.New(slog.NewTextHandler(os.Stdout, nil))
+		l2 = slog.New(slog.NewJSONHandler(file, nil))
 
 		l1.Info("Received HTTP request",
 			"Endpoint", ep,
@@ -49,13 +54,11 @@ func LogRequests(next http.HandlerFunc) http.HandlerFunc {
 		l1.Info("Request processed",
 			"endpoint", ep,
 			"duration", duration,
-			"status_code", http.StatusOK,
 		)
 
 		l2.Info("Request processed",
 			"endpoint", ep,
 			"duration", duration,
-			"status_code", http.StatusOK,
 		)
 	}
 }

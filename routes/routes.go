@@ -10,6 +10,7 @@ import (
 
 var middlewares = []func(http.HandlerFunc) http.HandlerFunc{
 	middleware.Recovery,
+	middleware.FilterIP,
 	middleware.LogRequests,
 }
 
