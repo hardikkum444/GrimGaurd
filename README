@@ -1,3 +1,14 @@
 GrimGaurd
 =========
 The only gaurd your service needs!
+
+Steps to run (development server):
+----------------------------------
+1. Clone the repository       `git clone https://github.com/hardikkum444/GrimGaurd.git`
+2. Run                        `docker-compose up -d`
+
+3. Make a .env (local)
+    PUBLIC_HOST=localhost
+    PORT=3000
+
+3. Run                        `make run`

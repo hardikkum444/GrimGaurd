@@ -1,5 +1,5 @@
 build:
-	@ go build -o bin/GoGaurd cmd/main.go cmd/app.go
+	@ go build -o bin/GrimGaurd cmd/main.go cmd/app.go
 
 run: build
-	@./bin/GoGaurd
+	@./bin/GrimGaurd
