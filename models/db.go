@@ -1,4 +1,4 @@
-package db
+package models
 
 import (
 	"fmt"
@@ -14,6 +14,10 @@ func ConnectDb() (*gorm.DB, error) {
 	dsn := fmt.Sprintf("user=%s password=%s dbname=%s host=%s port=%s sslmode=disable", DbConfig.DbUsername, DbConfig.DbPassword, DbConfig.DbName, DbConfig.DbHost, DbConfig.DbPort)
 	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
 	if err != nil {
+		return nil, err
+	}
+
+	if err := db.AutoMigrate(&User{}); err != nil {
 		return nil, err
 	}
 

@@ -9,7 +9,7 @@ import (
 
 	"github.com/gorilla/handlers"
 	"github.com/hardikkum444/GrimGaurd/config"
-	"github.com/hardikkum444/GrimGaurd/db"
+	"github.com/hardikkum444/GrimGaurd/models"
 	"github.com/hardikkum444/GrimGaurd/routes"
 	"github.com/hardikkum444/GrimGaurd/utils"
 )
@@ -35,7 +35,7 @@ func NewApp() *App {
 }
 
 func (a App) Start() {
-	db, err := db.ConnectDb()
+	db, err := models.ConnectDb()
 	if err != nil {
 		utils.LogError(a.TermLogger, a.FileLogger, "Error connecting to DB", err)
 		os.Exit(1)

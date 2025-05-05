@@ -11,10 +11,10 @@ type DbConfig struct {
 func NewDbConfig() *DbConfig {
 	InitEnv()
 	return &DbConfig{
-		DbUsername: GetEnv("DbUsername", "root"),
-		DbPassword: GetEnv("DbPassword", "1234"),
-		DbName:     GetEnv("DbName", "GrimGaurd"),
-		DbHost:     GetEnv("DbHost", "localhost"),
-		DbPort:     GetEnv("DbPort", "5432"),
+		DbUsername: GetEnv("DBUSERNAME", "root"),
+		DbPassword: GetEnv("DBPASSWORD", "1234"),
+		DbName:     GetEnv("DBNAME", "GrimGaurd"),
+		DbHost:     GetEnv("DBHOST", "localhost"),
+		DbPort:     GetEnv("DBPORT", "5432"),
 	}
 }
