@@ -1,11 +1,14 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"log"
 	"log/slog"
 	"net/http"
 	"os"
+	"os/signal"
+	"time"
 
 	"github.com/gorilla/handlers"
 	"github.com/hardikkum444/GrimGaurd/config"
@@ -67,11 +70,29 @@ func (a App) Start() {
 		)(r),
 	}
 
-	utils.LogInfoWithContext(a.TermLogger, a.FileLogger, "Starting GrimGaurd on",
-		"Host", sc.PublicHost,
-		"Port", sc.Port)
+	go func() {
+		utils.LogInfoWithContext(a.TermLogger, a.FileLogger, "Starting GrimGaurd on",
+			"Host", sc.PublicHost,
+			"Port", sc.Port)
+		if err = s.ListenAndServe(); err != nil {
+			log.Fatal(err)
+		}
+	}()
 
-	if err := s.ListenAndServe(); err != nil {
-		log.Fatal(err)
+	sigChan := make(chan os.Signal)
+	signal.Notify(sigChan, os.Interrupt)
+	signal.Notify(sigChan, os.Kill)
+
+	sig := <-sigChan
+
+	utils.LogWarn(a.TermLogger, a.FileLogger, "recieved terminate signal, server graceful shutdown", "signal", sig)
+
+	tc, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+	defer cancel()
+
+	utils.LogInfo(a.TermLogger, a.FileLogger, "shutting server gracefully")
+	err = s.Shutdown(tc)
+	if err != nil {
+		utils.LogError(a.TermLogger, a.FileLogger, "shutting server forcefully", err)
 	}
 }
