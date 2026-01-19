@@ -4,7 +4,7 @@
 
 <div align="center">
   <a href="https://github.com/hardikkum444/GrimGaurd">
-    <img src="https://img.shields.io/badge/Development-Active-brightgreen" alt="Development Status Badge"/>
+    <img src="https://img.shields.io/badge/Development-dead-red" alt="Development Status Badge"/>
   </a>
 </div>
 
